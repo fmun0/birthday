@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Access Validation</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: whitesmoke;
+    }
+    .auth-container {
+      background: white;
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 1rem;
+      color: #550000;
+    }
+    .question {
+      margin-bottom: 1rem;
+      text-align: left;
+    }
+    label {
+      display: block;
+      margin: 0.25rem 0;
+    }
+    button {
+      background: #550000;
+      color: white;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: black;
+    }
+    .error {
+      color: red;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <h2>Answer to Continue 🎂</h2>
+    <form id="authForm">
+      <div class="question">
+        <p>1. What is my nickname for you?</p>
+        <label><input type="radio" name="q1" value="bia"> Bia</label>
+        <label><input type="radio" name="q1" value="sweety"> Sweety</label>
+      </div>
+
+      <div class="question">
+        <p>2. Our favorite food together?</p>
+        <label><input type="radio" name="q2" value="biryani"> Biryani</label>
+        <label><input type="radio" name="q2" value="pizza"> Pizza</label>
+      </div>
+
+      <div class="question">
+        <p>3. Will you wear gajray after shaadi? </p>
+        <label><input type="radio" name="q3" value="yes"> Yes</label>
+        <label><input type="radio" name="q3" value="no"> No</label>
+      </div>
+
+      <button type="submit">Submit</button>
+      <div class="error" id="errorMsg"></div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('authForm');
+    const errorMsg = document.getElementById('errorMsg');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const answers = {
+        q1: 'bia',
+        q2: 'biryani',
+        q3: 'yes'
+      };
+
+      let isValid = true;
+      for (let key in answers) {
+        const selected = form.querySelector(`input[name="${key}"]:checked`);
+        if (!selected || selected.value !== answers[key]) {
+          isValid = false;
+          break;
+        }
+      }
+
+      if (isValid) {
+        // Redirect to the main birthday page
+        window.location.href = 'birth.html';
+      } else {
+        errorMsg.textContent = 'Hahaha gandi bachi ';
+      }
+    });
+  </script>
+</body>
+</html>
